@@ -423,8 +423,9 @@ function repetidos(nombres) {
   const vistos = new Map(), rep = [];
   for (const n of nombres) {
     const k = normalizar(n);
-    if (vistos.has(k)) { if (vistos.get(k) === 1) rep.push(n); vistos.set(k, 2); }
-    else vistos.set(k, 1);
+    const v = vistos.get(k);
+    if (!v) vistos.set(k, { primero: n, avisado: false });
+    else if (!v.avisado) { rep.push(v.primero); v.avisado = true; }
   }
   return rep;
 }
